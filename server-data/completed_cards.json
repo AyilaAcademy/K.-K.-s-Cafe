@@ -1,0 +1,187 @@
+[
+  {
+    "id": "bake-card-kk-1",
+    "treatId": "kk-signature-cupcakes",
+    "title": "KK's Signature Crown Cherry Cupcakes",
+    "category": "Cakes & Cupcakes",
+    "photo": "/treat_confetti_cupcakes_1792273446720.jpg",
+    "allPhotos": [
+      "/treat_confetti_cupcakes_1792273446720.jpg"
+    ],
+    "bakerId": "account-kk",
+    "bakerName": "Chef K. K.",
+    "bakerAvatar": "👑",
+    "bakerRole": "Head Chef & Founder",
+    "completedDate": "2026-10-20",
+    "rating": 5,
+    "ratingsCount": 2,
+    "tasterRatings": [
+      {
+        "id": "rate-ashley-1",
+        "tasterName": "Ashley",
+        "tasterAvatar": "👩‍🍳",
+        "rating": 5,
+        "comment": "Frosted together with K. K.! Tasted bakery-fresh and looked magical.",
+        "badge": "👑 Masterpiece",
+        "date": "2026-10-20",
+        "accountId": "account-ashley"
+      },
+      {
+        "id": "rate-cj-1",
+        "tasterName": "C.J.",
+        "tasterAvatar": "🍪",
+        "rating": 5,
+        "comment": "Best cupcakes ever! 10/10 sweet cherries.",
+        "badge": "😋 10/10 Flavor",
+        "date": "2026-10-21",
+        "accountId": "account-cj"
+      }
+    ],
+    "notes": "Super fluffy frosting and gorgeous crown cherries on top! Bakery perfection.",
+    "prepTimeMin": 25,
+    "bakeTimeMin": 18,
+    "servings": 12,
+    "difficulty": "Fun Challenge",
+    "createdAt": 1795040830867
+  },
+  {
+    "id": "bake-card-cj-1",
+    "treatId": "rainbow-crispy-treats",
+    "title": "4-Ingredient Rainbow Star Crispy Treats",
+    "category": "Little Chefs & Fun",
+    "photo": "/treat_rainbow_crispy_treats_1792274637006.jpg",
+    "allPhotos": [
+      "/treat_rainbow_crispy_treats_1792274637006.jpg"
+    ],
+    "bakerId": "account-cj",
+    "bakerName": "C.J.",
+    "bakerAvatar": "🍪",
+    "bakerRole": "Family Baker",
+    "completedDate": "2026-10-22",
+    "rating": 5,
+    "ratingsCount": 2,
+    "tasterRatings": [
+      {
+        "id": "rate-kk-cj-1",
+        "tasterName": "Chef K. K.",
+        "tasterAvatar": "👑",
+        "rating": 5,
+        "comment": "C.J. cut the star shapes perfectly! Crisp and gooey.",
+        "badge": "⭐ Star Baker",
+        "date": "2026-10-22",
+        "accountId": "account-kk"
+      }
+    ],
+    "notes": "Made with K. K. and Ashley! Perfect crispy rainbow stars.",
+    "prepTimeMin": 10,
+    "bakeTimeMin": 0,
+    "servings": 12,
+    "difficulty": "Super Easy",
+    "createdAt": 1795127230867
+  },
+  {
+    "id": "bake-card-ashley-1",
+    "treatId": "kk-fudge-brownies",
+    "title": "Triple Fudge Chocolate Brownies",
+    "category": "Cookies & Bars",
+    "photo": "/treat_fudge_brownies_1792273446850.jpg",
+    "allPhotos": [
+      "/treat_fudge_brownies_1792273446850.jpg"
+    ],
+    "bakerId": "account-ashley",
+    "bakerName": "Ashley",
+    "bakerAvatar": "👩‍🍳",
+    "bakerRole": "Co-Owner",
+    "completedDate": "2026-10-18",
+    "rating": 5,
+    "ratingsCount": 1,
+    "tasterRatings": [
+      {
+        "id": "rate-kk-ashley",
+        "tasterName": "Chef K. K.",
+        "tasterAvatar": "👑",
+        "rating": 5,
+        "comment": "Fudgy, rich, and crackly top! Best brownies ever.",
+        "badge": "🍫 Best Chocolate",
+        "date": "2026-10-18",
+        "accountId": "account-kk"
+      }
+    ],
+    "notes": "Fudgy, rich, and crackly top! Frosted together with K. K.",
+    "prepTimeMin": 15,
+    "bakeTimeMin": 25,
+    "servings": 16,
+    "difficulty": "Easy",
+    "createdAt": 1795213630867
+  },
+  {
+    "id": "bake-card-1792716619518",
+    "treatId": "kk-fudge-brownies",
+    "title": "KK's Ultimate Crinkle-Top Fudgy Brownies",
+    "category": "Cookies & Bars",
+    "photo": "/treat_fudge_brownies_1792273446850.jpg",
+    "allPhotos": [
+      "/src/assets/images/treat_fudge_brownies_1792273446850.jpg"
+    ],
+    "bakerId": "account-ashley",
+    "bakerName": "Ashley",
+    "bakerAvatar": "👩‍🍳",
+    "bakerRole": "co-owner",
+    "completedDate": "2026-10-23",
+    "rating": 5,
+    "ratingsCount": 1,
+    "tasterRatings": [
+      {
+        "id": "rate-bake-1792716619518",
+        "tasterName": "Ashley",
+        "tasterAvatar": "👩‍🍳",
+        "rating": 5,
+        "comment": "Freshly baked at KK Café!",
+        "badge": "👑 Masterpiece",
+        "date": "2026-10-23",
+        "accountId": "account-ashley"
+      }
+    ],
+    "notes": "Freshly baked at KK Café!",
+    "prepTimeMin": 15,
+    "bakeTimeMin": 24,
+    "servings": 16,
+    "difficulty": "Super Easy",
+    "createdAt": 1792716619518
+  },
+  {
+    "id": "bake-card-kk-2",
+    "treatId": "rainbow-crispy-treats",
+    "title": "4-Ingredient Rainbow Star Crispy Treats",
+    "category": "Little Chefs & Fun",
+    "photo": "/treat_rainbow_crispy_treats_1792274637006.jpg",
+    "allPhotos": [
+      "/treat_rainbow_crispy_treats_1792274637006.jpg"
+    ],
+    "bakerId": "account-kk",
+    "bakerName": "Chef K. K.",
+    "bakerAvatar": "👑",
+    "bakerRole": "Head Chef & Founder",
+    "completedDate": "2026-10-22",
+    "rating": 5,
+    "ratingsCount": 1,
+    "tasterRatings": [
+      {
+        "id": "rate-ashley-2",
+        "tasterName": "Ashley",
+        "tasterAvatar": "👩‍🍳",
+        "rating": 5,
+        "comment": "Cut into stars with golden sprinkles. Huge family favorite!",
+        "badge": "⭐ Star Baker",
+        "date": "2026-10-22",
+        "accountId": "account-ashley"
+      }
+    ],
+    "notes": "Cut into stars with golden sprinkles. Huge family favorite!",
+    "prepTimeMin": 10,
+    "bakeTimeMin": 0,
+    "servings": 12,
+    "difficulty": "Super Easy",
+    "createdAt": 1792628060011
+  }
+]

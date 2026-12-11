@@ -1,0 +1,8 @@
+{
+  "name": "Remix SugarCraft Treat Planner",
+  "description": "A delightful treat planning, baking schedule, and recipe studio for daughters and families to plan, prep, and bake mouthwatering treats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

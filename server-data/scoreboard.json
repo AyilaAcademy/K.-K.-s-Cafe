@@ -1,0 +1,52 @@
+[
+  {
+    "id": "score-kk-1",
+    "bakerName": "Chef K. K.",
+    "avatar": "👑",
+    "score": 4000,
+    "treatsAssembled": 10,
+    "stars": 3,
+    "date": "Oct 18, 2026",
+    "badge": "👑 Master Pastry Chef"
+  },
+  {
+    "id": "score-cj-top",
+    "bakerName": "C.J.",
+    "avatar": "🍪",
+    "score": 3200,
+    "treatsAssembled": 7,
+    "stars": 3,
+    "date": "Oct 22, 2026",
+    "badge": "🧁 Cupcake Champion"
+  },
+  {
+    "id": "score-ashley-2",
+    "bakerName": "Ashley",
+    "avatar": "👩‍🍳",
+    "score": 2800,
+    "treatsAssembled": 6,
+    "stars": 3,
+    "date": "Oct 19, 2026",
+    "badge": "🧁 Cupcake Champion"
+  },
+  {
+    "id": "score-fam-3",
+    "bakerName": "Family Baker",
+    "avatar": "🍓",
+    "score": 1950,
+    "treatsAssembled": 4,
+    "stars": 2,
+    "date": "Oct 17, 2026",
+    "badge": "⭐ Star Artisan"
+  },
+  {
+    "id": "score-guest-4",
+    "bakerName": "Visiting Baker",
+    "avatar": "🧁",
+    "score": 1200,
+    "treatsAssembled": 3,
+    "stars": 1,
+    "date": "Oct 16, 2026",
+    "badge": "🍪 Cookie Crafter"
+  }
+]

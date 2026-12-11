@@ -1,0 +1,175 @@
+[
+  {
+    "id": "account-kk",
+    "bakerName": "Chef K. K.",
+    "role": "owner",
+    "avatar": "👑",
+    "avatarSeed": "chef-kk",
+    "tempUnit": "F",
+    "weeklyBakeGoal": 2,
+    "isOwner": true,
+    "tagline": "Head Chef & Founder of KK Café",
+    "favoriteTreatIds": [
+      "kk-signature-cupcakes",
+      "kk-fudge-brownies",
+      "rainbow-crispy-treats",
+      "kk-crown-cupcakes"
+    ],
+    "bakeHistory": [
+      {
+        "id": "bake-kk-init-1",
+        "treatId": "kk-signature-cupcakes",
+        "treatTitle": "KK's Signature Crown Cherry Cupcakes",
+        "treatImage": "/treat_confetti_cupcakes_1792273446720.jpg",
+        "photo": "/treat_confetti_cupcakes_1792273446720.jpg",
+        "bakedAt": "2026-10-20",
+        "rating": 5,
+        "notes": "Super fluffy frosting and gorgeous crown cherries on top!"
+      },
+      {
+        "id": "bake-kk-init-2",
+        "treatId": "rainbow-crispy-treats",
+        "treatTitle": "4-Ingredient Rainbow Star Crispy Treats",
+        "treatImage": "/treat_rainbow_crispy_treats_1792274637006.jpg",
+        "photo": "/treat_rainbow_crispy_treats_1792274637006.jpg",
+        "bakedAt": "2026-10-21",
+        "rating": 5,
+        "notes": "Cut into stars with golden sprinkles. Huge family favorite!"
+      },
+      {
+        "id": "bake-1792622775171",
+        "treatId": "rainbow-crispy-treats",
+        "treatTitle": "4-Ingredient Rainbow Star Crispy Treats",
+        "bakedAt": "2026-10-21"
+      },
+      {
+        "id": "bake-1792622756195",
+        "treatId": "rainbow-crispy-treats",
+        "treatTitle": "4-Ingredient Rainbow Star Crispy Treats",
+        "bakedAt": "2026-10-21"
+      },
+      {
+        "id": "bake-1792621184215",
+        "treatId": "rainbow-crispy-treats",
+        "treatTitle": "4-Ingredient Rainbow Star Crispy Treats",
+        "bakedAt": "2026-10-21"
+      }
+    ],
+    "personalGroceryTreatIds": [
+      "kk-signature-cupcakes",
+      "rainbow-crispy-treats"
+    ],
+    "extraGroceries": [],
+    "createdAt": "2026-10-01"
+  },
+  {
+    "id": "account-ashley",
+    "bakerName": "Ashley",
+    "role": "co-owner",
+    "avatar": "👩‍🍳",
+    "avatarSeed": "ashley-baker",
+    "tempUnit": "F",
+    "weeklyBakeGoal": 3,
+    "isOwner": false,
+    "tagline": "Studio Co-Owner & Pastry Partner (Me)",
+    "favoriteTreatIds": [
+      "kk-signature-cupcakes",
+      "kk-fudge-brownies",
+      "kk-crown-cupcakes",
+      "kk-lemon-sunshine-tart"
+    ],
+    "bakeHistory": [
+      {
+        "id": "bake-ashley-1",
+        "treatId": "kk-fudge-brownies",
+        "treatTitle": "Triple Fudge Chocolate Brownies",
+        "treatImage": "/treat_fudge_brownies_1792273446850.jpg",
+        "photo": "/treat_fudge_brownies_1792273446850.jpg",
+        "bakedAt": "2026-10-18",
+        "rating": 5,
+        "notes": "Frosted together with K. K.! Tasted bakery-fresh and looked magical."
+      },
+      {
+        "id": "bake-1792716619518",
+        "treatId": "kk-fudge-brownies",
+        "treatTitle": "KK's Ultimate Crinkle-Top Fudgy Brownies",
+        "treatImage": "/src/assets/images/treat_fudge_brownies_1792273446850.jpg",
+        "photo": "/src/assets/images/treat_fudge_brownies_1792273446850.jpg",
+        "bakedAt": "2026-10-23"
+      }
+    ],
+    "personalGroceryTreatIds": [
+      "kk-signature-cupcakes"
+    ],
+    "extraGroceries": [],
+    "createdAt": "2026-10-01"
+  },
+  {
+    "id": "account-cj",
+    "bakerName": "C.J.",
+    "role": "family",
+    "avatar": "🍪",
+    "avatarSeed": "cj-baker",
+    "tempUnit": "F",
+    "weeklyBakeGoal": 3,
+    "isOwner": false,
+    "tagline": "Little Treat Crafter & Junior Master Baker",
+    "favoriteTreatIds": [
+      "kk-signature-cupcakes",
+      "rainbow-crispy-treats",
+      "chocolate-fruit-skewers"
+    ],
+    "bakeHistory": [
+      {
+        "id": "bake-cj-1",
+        "treatId": "rainbow-crispy-treats",
+        "treatTitle": "4-Ingredient Rainbow Star Crispy Treats",
+        "treatImage": "/treat_rainbow_crispy_treats_1792274637006.jpg",
+        "photo": "/treat_rainbow_crispy_treats_1792274637006.jpg",
+        "bakedAt": "2026-10-22",
+        "rating": 5,
+        "notes": "Made with K. K. and Ashley! Perfect crispy stars."
+      }
+    ],
+    "personalGroceryTreatIds": [
+      "rainbow-crispy-treats"
+    ],
+    "extraGroceries": [],
+    "createdAt": "2026-10-01"
+  },
+  {
+    "id": "account-guest",
+    "bakerName": "Visiting Baker",
+    "role": "guest",
+    "avatar": "🧁",
+    "avatarSeed": "guest-baker",
+    "tempUnit": "F",
+    "weeklyBakeGoal": 2,
+    "isOwner": false,
+    "tagline": "Visiting KK Café Studio · Guest Baker",
+    "favoriteTreatIds": [],
+    "bakeHistory": [],
+    "personalGroceryTreatIds": [],
+    "extraGroceries": [],
+    "createdAt": "2026-10-01"
+  },
+  {
+    "bakerName": "Ashley",
+    "role": "family",
+    "avatar": "🪄",
+    "avatarSeed": "baker-1792444568918",
+    "tempUnit": "F",
+    "weeklyBakeGoal": 2,
+    "isOwner": false,
+    "tagline": "Family Baker",
+    "id": "account-1792444568919",
+    "favoriteTreatIds": [],
+    "bakeHistory": [],
+    "personalGroceryTreatIds": [
+      "kk-crown-cupcakes",
+      "rainbow-crispy-treats"
+    ],
+    "extraGroceries": [],
+    "createdAt": "2026-10-19"
+  }
+]

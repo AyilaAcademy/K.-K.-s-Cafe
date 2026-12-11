@@ -1,0 +1,439 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ─── Shared Hardened Primitives ───
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'ashley70239@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isBoundedStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    function isBoundedMapList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is map);
+    }
+
+    // ─── Entity Validation Blueprints (Anti-Update-Gap) ───
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'avatar', 'role', 'tempUnit',
+          'weeklyBakeGoal', 'favoriteTreatIds', 'selectedGroceryTreatIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'avatar', 'role', 'tempUnit',
+          'weeklyBakeGoal', 'favoriteTreatIds', 'selectedGroceryTreatIds',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16 &&
+        data.role in ['owner', 'co-owner', 'family', 'visitor'] &&
+        data.tempUnit in ['F', 'C'] &&
+        data.weeklyBakeGoal is number && data.weeklyBakeGoal >= 1 && data.weeklyBakeGoal <= 20 &&
+        isBoundedStringList(data.favoriteTreatIds, 100) &&
+        isBoundedStringList(data.selectedGroceryTreatIds, 100) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, userId) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTreat(data, treatId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'title', 'description', 'category', 'difficulty',
+          'status', 'prepTimeMin', 'bakeTimeMin', 'servings', 'baseServings',
+          'currentMultiplier', 'chefTip', 'bakeCount', 'isOfficial',
+          'visibility', 'ingredients', 'steps', 'equipment', 'tags',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'title', 'description', 'category', 'difficulty',
+          'status', 'targetDate', 'targetTime', 'targetOccasion',
+          'prepTimeMin', 'bakeTimeMin', 'servings', 'baseServings',
+          'currentMultiplier', 'chefTip', 'image', 'bakeCount', 'isOfficial',
+          'visibility', 'ingredients', 'steps', 'equipment', 'tags',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == treatId &&
+        isValidId(data.ownerUid) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.description is string && data.description.size() <= 1000 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.difficulty in ['Super Easy', 'Fun Challenge', 'Master Baker'] &&
+        data.status in ['dreaming', 'planned', 'ready', 'baking', 'baked'] &&
+        isOptionalString(data, 'targetDate', 30) &&
+        isOptionalString(data, 'targetTime', 30) &&
+        isOptionalString(data, 'targetOccasion', 120) &&
+        data.prepTimeMin is number && data.prepTimeMin >= 0 && data.prepTimeMin <= 1440 &&
+        data.bakeTimeMin is number && data.bakeTimeMin >= 0 && data.bakeTimeMin <= 1440 &&
+        data.servings is number && data.servings >= 1 && data.servings <= 200 &&
+        data.baseServings is number && data.baseServings >= 1 && data.baseServings <= 200 &&
+        data.currentMultiplier is number && data.currentMultiplier >= 0.25 && data.currentMultiplier <= 10 &&
+        data.chefTip is string && data.chefTip.size() <= 1000 &&
+        isOptionalString(data, 'image', 350000) &&
+        data.bakeCount is number && data.bakeCount >= 0 && data.bakeCount <= 10000 &&
+        data.isOfficial is bool &&
+        data.visibility == 'family' &&
+        isBoundedMapList(data.ingredients, 60) &&
+        isBoundedMapList(data.steps, 40) &&
+        isBoundedStringList(data.equipment, 40) &&
+        isBoundedStringList(data.tags, 20) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCompletedBakeCard(data, cardId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'treatId', 'title', 'category', 'photo',
+          'bakerId', 'bakerName', 'bakerAvatar', 'completedDate', 'rating',
+          'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'treatId', 'title', 'category', 'photo',
+          'bakerId', 'bakerName', 'bakerAvatar', 'completedDate', 'rating',
+          'notes', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == cardId &&
+        isValidId(data.ownerUid) &&
+        data.treatId is string && data.treatId.size() >= 1 && data.treatId.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.photo is string && data.photo.size() <= 350000 &&
+        data.bakerId is string && data.bakerId.size() >= 1 && data.bakerId.size() <= 128 &&
+        data.bakerName is string && data.bakerName.size() >= 1 && data.bakerName.size() <= 80 &&
+        data.bakerAvatar is string && data.bakerAvatar.size() >= 1 && data.bakerAvatar.size() <= 16 &&
+        data.completedDate is string && data.completedDate.size() >= 1 && data.completedDate.size() <= 40 &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        isOptionalString(data, 'notes', 1000) &&
+        data.visibility == 'family' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGroceryItem(data, itemId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'amount', 'category',
+          'checked', 'inPantry', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'amount', 'category',
+          'checked', 'inPantry', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == itemId &&
+        isValidId(data.ownerUid) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.amount is string && data.amount.size() <= 60 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.checked is bool &&
+        data.inPantry is bool &&
+        data.visibility == 'family' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidScoreboardEntry(data, entryId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'bakerName', 'avatar', 'score',
+          'treatsAssembled', 'stars', 'mode', 'date', 'visibility', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'bakerName', 'avatar', 'score',
+          'treatsAssembled', 'stars', 'mode', 'date', 'visibility', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == entryId &&
+        isValidId(data.ownerUid) &&
+        data.bakerName is string && data.bakerName.size() >= 1 && data.bakerName.size() <= 80 &&
+        data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16 &&
+        data.score is number && data.score >= 0 && data.score <= 10000000 &&
+        data.treatsAssembled is number && data.treatsAssembled >= 0 && data.treatsAssembled <= 10000 &&
+        data.stars is number && data.stars >= 1 && data.stars <= 3 &&
+        data.mode in ['easy', 'hard'] &&
+        data.date is string && data.date.size() >= 1 && data.date.size() <= 40 &&
+        data.visibility == 'family' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCommunityPost(data, postId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'authorName', 'authorAvatar', 'authorRole',
+          'category', 'message', 'likes', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'authorName', 'authorAvatar', 'authorRole',
+          'category', 'message', 'likes', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == postId &&
+        isValidId(data.ownerUid) &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        data.authorAvatar is string && data.authorAvatar.size() >= 1 && data.authorAvatar.size() <= 16 &&
+        data.authorRole is string && data.authorRole.size() >= 1 && data.authorRole.size() <= 30 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1000 &&
+        data.likes is number && data.likes >= 0 && data.likes <= 100000 &&
+        data.visibility == 'family' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ─── Collection 1: /users/{userId} (PII & Private Preferences) ───
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (request.auth.uid == userId && incoming().role in ['family', 'visitor']) ||
+          isAdmin()
+        );
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'avatar', 'tempUnit', 'weeklyBakeGoal',
+              'favoriteTreatIds', 'selectedGroceryTreatIds', 'updatedAt'
+            ])
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'avatar', 'role', 'tempUnit', 'weeklyBakeGoal',
+              'favoriteTreatIds', 'selectedGroceryTreatIds', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ─── Collection 2: /admins/{userId} (Trusted Admin Registry) ───
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isAdmin();
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidAdminRecord(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // ─── Collection 3: /treats/{treatId} (Shared Recipes & Calendar) ───
+    match /treats/{treatId} {
+      allow get: if isValidId(treatId) && isVerifiedUser() && existing().visibility == 'family';
+      allow list: if isVerifiedUser() && existing().visibility == 'family';
+      allow create: if isVerifiedUser() &&
+        isValidId(treatId) &&
+        isValidTreat(incoming(), treatId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (!incoming().isOfficial || isAdmin());
+      allow update: if isVerifiedUser() &&
+        isValidId(treatId) &&
+        isValidTreat(incoming(), treatId) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Tier 1: Owner or Admin full recipe edit
+          (
+            (existing().ownerUid == request.auth.uid || isAdmin()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'category', 'difficulty', 'status',
+              'targetDate', 'targetTime', 'targetOccasion', 'prepTimeMin',
+              'bakeTimeMin', 'servings', 'baseServings', 'currentMultiplier',
+              'chefTip', 'image', 'bakeCount', 'ingredients', 'steps',
+              'equipment', 'tags', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2: Family member calendar scheduling / pantry checkoff / bake status
+          (
+            existing().visibility == 'family' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'targetDate', 'targetTime', 'targetOccasion',
+              'servings', 'currentMultiplier', 'bakeCount', 'ingredients', 'image', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(treatId) &&
+        isVerifiedUser() &&
+        (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // ─── Collection 4: /completedBakeCards/{cardId} (Shared Treat Cards) ───
+    match /completedBakeCards/{cardId} {
+      allow get: if isValidId(cardId) && isVerifiedUser() && existing().visibility == 'family';
+      allow list: if isVerifiedUser() && existing().visibility == 'family';
+      allow create: if isVerifiedUser() &&
+        isValidId(cardId) &&
+        isValidCompletedBakeCard(incoming(), cardId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(cardId) &&
+        isValidCompletedBakeCard(incoming(), cardId) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (existing().ownerUid == request.auth.uid || isAdmin()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'photo', 'rating', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(cardId) &&
+        isVerifiedUser() &&
+        (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // ─── Collection 5: /groceryItems/{itemId} (Shared Family Grocery & Pantry) ───
+    match /groceryItems/{itemId} {
+      allow get: if isValidId(itemId) && isVerifiedUser() && existing().visibility == 'family';
+      allow list: if isVerifiedUser() && existing().visibility == 'family';
+      allow create: if isVerifiedUser() &&
+        isValidId(itemId) &&
+        isValidGroceryItem(incoming(), itemId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(itemId) &&
+        isValidGroceryItem(incoming(), itemId) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            (existing().ownerUid == request.auth.uid || isAdmin()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'amount', 'category', 'checked', 'inPantry', 'updatedAt'
+            ])
+          ) ||
+          (
+            existing().visibility == 'family' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'checked', 'inPantry', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(itemId) &&
+        isVerifiedUser() &&
+        (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // ─── Collection 6: /scoreboard/{entryId} (Shared Mini-Game Scoreboard) ───
+    match /scoreboard/{entryId} {
+      allow get: if isValidId(entryId) && isVerifiedUser() && existing().visibility == 'family';
+      allow list: if isVerifiedUser() && existing().visibility == 'family';
+      allow create: if isVerifiedUser() &&
+        isValidId(entryId) &&
+        isValidScoreboardEntry(incoming(), entryId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(entryId) &&
+        isVerifiedUser() &&
+        (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+
+    // ─── Collection 7: /communityPosts/{postId} (Shared Community Board) ───
+    match /communityPosts/{postId} {
+      allow get: if isValidId(postId) && isVerifiedUser() && existing().visibility == 'family';
+      allow list: if isVerifiedUser() && existing().visibility == 'family';
+      allow create: if isVerifiedUser() &&
+        isValidId(postId) &&
+        isValidCommunityPost(incoming(), postId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().likes == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(postId) &&
+        isValidCommunityPost(incoming(), postId) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            (existing().ownerUid == request.auth.uid || isAdmin()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'message', 'category', 'updatedAt'
+            ])
+          ) ||
+          (
+            existing().visibility == 'family' &&
+            incoming().likes == existing().likes + 1 &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['likes', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(postId) &&
+        isVerifiedUser() &&
+        (existing().ownerUid == request.auth.uid || isAdmin());
+    }
+  }
+}

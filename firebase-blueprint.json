@@ -1,0 +1,458 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated baker profile and personal studio preferences",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "avatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "co-owner", "family", "visitor"]
+        },
+        "tempUnit": {
+          "type": "string",
+          "enum": ["F", "C"]
+        },
+        "weeklyBakeGoal": {
+          "type": "number"
+        },
+        "favoriteTreatIds": {
+          "type": "array"
+        },
+        "selectedGroceryTreatIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "avatar", "role", "tempUnit", "weeklyBakeGoal", "favoriteTreatIds", "selectedGroceryTreatIds", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment document",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "Treat": {
+      "title": "Treat",
+      "description": "Shared recipe and scheduled baking calendar entry",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Super Easy", "Fun Challenge", "Master Baker"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["dreaming", "planned", "ready", "baking", "baked"]
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "targetTime": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "targetOccasion": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "prepTimeMin": {
+          "type": "number"
+        },
+        "bakeTimeMin": {
+          "type": "number"
+        },
+        "servings": {
+          "type": "number"
+        },
+        "baseServings": {
+          "type": "number"
+        },
+        "currentMultiplier": {
+          "type": "number"
+        },
+        "chefTip": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "bakeCount": {
+          "type": "number"
+        },
+        "isOfficial": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["family"]
+        },
+        "ingredients": {
+          "type": "array"
+        },
+        "steps": {
+          "type": "array"
+        },
+        "equipment": {
+          "type": "array"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "title", "description", "category", "difficulty", "status", "prepTimeMin", "bakeTimeMin", "servings", "baseServings", "currentMultiplier", "chefTip", "bakeCount", "isOfficial", "visibility", "ingredients", "steps", "equipment", "tags", "createdAt", "updatedAt"]
+    },
+    "CompletedBakeCard": {
+      "title": "CompletedBakeCard",
+      "description": "Shared finished treat showcase card with baker photo and rating",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "treatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "photo": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "bakerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bakerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "bakerAvatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "completedDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "rating": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["family"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "treatId", "title", "category", "photo", "bakerId", "bakerName", "bakerAvatar", "completedDate", "rating", "visibility", "createdAt", "updatedAt"]
+    },
+    "GroceryItem": {
+      "title": "GroceryItem",
+      "description": "Shared family extra grocery and pantry checklist item",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "inPantry": {
+          "type": "boolean"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["family"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "name", "amount", "category", "checked", "inPantry", "visibility", "createdAt", "updatedAt"]
+    },
+    "ScoreboardEntry": {
+      "title": "ScoreboardEntry",
+      "description": "Shared Little Treat Crafter mini-game score record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bakerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "avatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "score": {
+          "type": "number"
+        },
+        "treatsAssembled": {
+          "type": "number"
+        },
+        "stars": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["easy", "hard"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["family"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "bakerName", "avatar", "score", "treatsAssembled", "stars", "mode", "date", "visibility", "createdAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Shared family community board message",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorAvatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "likes": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["family"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "authorName", "authorAvatar", "authorRole", "category", "message", "likes", "visibility", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profiles and personal preferences"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin registry for Owner/Admin privilege checks"
+    },
+    "/treats/{treatId}": {
+      "schema": { "$ref": "#/entities/Treat" },
+      "description": "Shared family recipes and baking calendar schedules"
+    },
+    "/completedBakeCards/{cardId}": {
+      "schema": { "$ref": "#/entities/CompletedBakeCard" },
+      "description": "Shared finished treat showcase cards synced across all family devices"
+    },
+    "/groceryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GroceryItem" },
+      "description": "Shared family extra grocery and pantry checklist items"
+    },
+    "/scoreboard/{entryId}": {
+      "schema": { "$ref": "#/entities/ScoreboardEntry" },
+      "description": "Shared Little Treat Crafter Easy & Hard mode high scores"
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Shared family community board messages"
+    }
+  }
+}

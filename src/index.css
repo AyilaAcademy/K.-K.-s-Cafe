@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b;
+    background-color: #faf7f2;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Illustrated Storybook Barn & Workbench textures */
+.farm-gingham-sage {
+  background-color: #f6f4eb;
+  background-image:
+    linear-gradient(90deg, rgba(94, 140, 106, 0.17) 50%, transparent 50%),
+    linear-gradient(rgba(94, 140, 106, 0.17) 50%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+.farm-gingham-rose {
+  background-color: #fdf6ec;
+  background-image:
+    linear-gradient(90deg, rgba(196, 109, 82, 0.16) 50%, transparent 50%),
+    linear-gradient(rgba(196, 109, 82, 0.16) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+.farm-wood-beam {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(62, 34, 14, 0.08) 0px,
+      rgba(62, 34, 14, 0.08) 2px,
+      transparent 2px,
+      transparent 44px
+    ),
+    linear-gradient(180deg, #8b5428 0%, #6e3f1c 52%, #593114 100%);
+}
+
+.farm-wood-shelf {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(120, 66, 24, 0.08) 0px,
+      rgba(120, 66, 24, 0.08) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #d79c5b 0%, #bf7f3d 48%, #9d6127 100%);
+}
+
+.farm-sunbeams {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 246, 209, 0.42) 0%,
+    rgba(255, 246, 209, 0.14) 22%,
+    transparent 36%,
+    rgba(255, 243, 194, 0.34) 48%,
+    rgba(255, 243, 194, 0.08) 62%,
+    transparent 76%
+  );
+}
+
+.farm-parchment {
+  background: linear-gradient(180deg, #fffdf7 0%, #faf2e1 100%);
+}
+
+.font-storybook {
+  font-family: 'Fraunces', 'Outfit', Georgia, serif;
+  font-variation-settings: "SOFT" 100;
+}
+
+.farm-parchment-textured {
+  background-color: #fdf8ec;
+  background-image:
+    radial-gradient(rgba(181, 134, 68, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(218, 174, 98, 0.07) 1px, transparent 0),
+    linear-gradient(180deg, #fffef9 0%, #fbf2de 55%, #f5e6c8 100%);
+  background-size: 18px 18px, 27px 27px, 100% 100%;
+  background-position: 0 0, 9px 9px, 0 0;
+}
+
+.farm-gold-frame {
+  border: 1.5px solid #d6a954;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 224, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 10px rgba(108, 63, 18, 0.08);
+}
+
+.farm-plaque {
+  background: linear-gradient(180deg, #fffef6 0%, #fdf2d5 62%, #f8e5b6 100%);
+  border: 1.5px solid #d3a042;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 252, 240, 0.82),
+    inset 0 0 0 3px rgba(215, 166, 72, 0.35),
+    0 4px 12px rgba(102, 58, 14, 0.12);
+}
+
+/* Gentle storybook idle & glow animations (compositor-only: transform & opacity) */
+@keyframes farm-blink {
+  0%, 44%, 48%, 94%, 98%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes farm-tail-swish {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes farm-goat-tail {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  35% {
+    transform: rotate(14deg);
+  }
+  65% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes farm-ear-perk {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-8deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes farm-breathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1.5px) scaleY(1.012);
+  }
+}
+
+@keyframes farm-gentle-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes farm-sparkle-float {
+  0%, 100% {
+    transform: translateY(0px) scale(0.75);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.12);
+    opacity: 0.98;
+  }
+}
+
+@keyframes farm-cream-glow {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes farm-sway-gentle {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.anim-farm-blink {
+  animation: farm-blink 5.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-blink-alt {
+  animation: farm-blink 6.2s ease-in-out 1.7s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-tail {
+  animation: farm-tail-swish 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 18% 12%;
+}
+
+.anim-farm-goat-tail {
+  animation: farm-goat-tail 2.7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 85% 85%;
+}
+
+.anim-farm-ear {
+  animation: farm-ear-perk 5.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.anim-farm-ear-r {
+  animation: farm-ear-perk 6.6s ease-in-out 1.4s infinite;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.anim-farm-breathe {
+  animation: farm-breathe 4.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-farm-bob {
+  animation: farm-gentle-bob 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-sparkle {
+  animation: farm-sparkle-float 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-sparkle-delay-1 {
+  animation: farm-sparkle-float 3.6s ease-in-out 0.9s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-sparkle-delay-2 {
+  animation: farm-sparkle-float 4.1s ease-in-out 1.8s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-glow {
+  animation: farm-cream-glow 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-sway {
+  animation: farm-sway-gentle 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+@keyframes farm-bee-float-a {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-3deg);
+  }
+  25% {
+    transform: translate(7px, -6px) rotate(4deg);
+  }
+  50% {
+    transform: translate(12px, -1px) rotate(1deg);
+  }
+  75% {
+    transform: translate(4px, 4px) rotate(-4deg);
+  }
+}
+
+@keyframes farm-bee-float-b {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(3deg);
+  }
+  30% {
+    transform: translate(-8px, -7px) rotate(-4deg);
+  }
+  65% {
+    transform: translate(-11px, 2px) rotate(2deg);
+  }
+}
+
+@keyframes farm-wing-flutter {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.55) rotate(-14deg);
+  }
+}
+
+@keyframes farm-honey-drip {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+    opacity: 0.92;
+  }
+  55% {
+    transform: translateY(5px) scaleY(1.16);
+    opacity: 1;
+  }
+}
+
+.anim-farm-bee-a {
+  animation: farm-bee-float-a 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-bee-b {
+  animation: farm-bee-float-b 5.4s ease-in-out 0.8s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-farm-wing {
+  animation: farm-wing-flutter 0.22s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.anim-farm-honey-drip {
+  animation: farm-honey-drip 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+@keyframes chef-run-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes chef-stride-left {
+  0%, 100% {
+    transform: translateX(-2px) rotate(-14deg);
+  }
+  50% {
+    transform: translateX(4px) translateY(-2px) rotate(14deg);
+  }
+}
+
+@keyframes chef-stride-right {
+  0%, 100% {
+    transform: translateX(4px) translateY(-2px) rotate(14deg);
+  }
+  50% {
+    transform: translateX(-2px) rotate(-14deg);
+  }
+}
+
+.anim-chef-run-body {
+  animation: chef-run-bob 0.28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-chef-foot-l {
+  animation: chef-stride-left 0.28s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.anim-chef-foot-r {
+  animation: chef-stride-right 0.28s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-farm-blink,
+  .anim-farm-blink-alt,
+  .anim-farm-tail,
+  .anim-farm-goat-tail,
+  .anim-farm-ear,
+  .anim-farm-ear-r,
+  .anim-farm-breathe,
+  .anim-farm-bob,
+  .anim-farm-sparkle,
+  .anim-farm-sparkle-delay-1,
+  .anim-farm-sparkle-delay-2,
+  .anim-farm-glow,
+  .anim-farm-sway,
+  .anim-farm-bee-a,
+  .anim-farm-bee-b,
+  .anim-farm-wing,
+  .anim-farm-honey-drip,
+  .anim-chef-run-body,
+  .anim-chef-foot-l,
+  .anim-chef-foot-r {
+    animation: none !important;
+  }
+}
+
+@media print {
+  html, body {
+    background-color: white !important;
+    color: black !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  /* Ensure modals do not hide behind fixed darkened backdrops during print */
+  .fixed {
+    position: static !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}
+

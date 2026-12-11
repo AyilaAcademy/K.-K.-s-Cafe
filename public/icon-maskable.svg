@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg-mask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="50%" stop-color="#db2777" />
+      <stop offset="100%" stop-color="#be185d" />
+    </linearGradient>
+    <linearGradient id="frosting-mask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f2" />
+      <stop offset="100%" stop-color="#fbcfe8" />
+    </linearGradient>
+    <linearGradient id="liner-mask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background for maskable circle/squircle -->
+  <rect width="512" height="512" fill="url(#bg-mask)" />
+
+  <!-- Centered scaled group within safe 80% inner circle -->
+  <g transform="translate(51.2, 51.2) scale(0.8)">
+    <circle cx="256" cy="256" r="210" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="16 12" opacity="0.6" />
+
+    <!-- Cupcake Liner Base -->
+    <path d="M166 310 L190 410 C194 426 208 438 225 438 L287 438 C304 438 318 426 322 410 L346 310 Z" fill="url(#liner-mask)" stroke="#b45309" stroke-width="6" stroke-linejoin="round" />
+    <path d="M198 310 L212 436" stroke="#fbbf24" stroke-width="4" opacity="0.6" />
+    <path d="M236 310 L242 438" stroke="#fbbf24" stroke-width="4" opacity="0.6" />
+    <path d="M276 310 L270 438" stroke="#fbbf24" stroke-width="4" opacity="0.6" />
+    <path d="M314 310 L300 436" stroke="#fbbf24" stroke-width="4" opacity="0.6" />
+
+    <!-- Fluffy Swirl Frosting -->
+    <path d="M146 310 C138 290 152 268 174 266 C180 240 205 220 234 220 C242 220 250 222 256 226 C264 212 284 204 300 208 C324 214 340 238 338 262 C358 266 372 286 366 308 C360 326 338 332 320 328 C304 334 212 334 192 328 C174 332 152 326 146 310 Z" fill="url(#frosting-mask)" stroke="#f472b6" stroke-width="7" stroke-linejoin="round" />
+
+    <path d="M218 240 C218 200 248 170 256 160 C264 170 294 200 294 240 Z" fill="#fff1f2" stroke="#f472b6" stroke-width="5" />
+
+    <!-- Cherry on top -->
+    <circle cx="256" cy="154" r="24" fill="#e11d48" stroke="#9f1239" stroke-width="5" />
+    <circle cx="248" cy="146" r="6" fill="#ffffff" opacity="0.8" />
+    <path d="M264 136 C276 116 294 104 304 102" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Gold Crown Symbol -->
+    <path d="M232 280 L240 262 L256 272 L272 262 L280 280 Z" fill="#f59e0b" stroke="#d97706" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Rainbow Sprinkles -->
+    <rect x="180" y="278" width="14" height="6" rx="3" fill="#38bdf8" transform="rotate(-25 180 278)" />
+    <rect x="290" y="248" width="14" height="6" rx="3" fill="#ec4899" transform="rotate(35 290 248)" />
+    <rect x="320" y="284" width="14" height="6" rx="3" fill="#a855f7" transform="rotate(-15 320 284)" />
+    <rect x="200" y="244" width="14" height="6" rx="3" fill="#fbbf24" transform="rotate(40 200 244)" />
+    <rect x="238" y="210" width="12" height="5" rx="2.5" fill="#34d399" transform="rotate(-30 238 210)" />
+
+    <!-- Sparkles -->
+    <path d="M100 130 Q110 145 110 160 Q110 145 120 130 Q110 115 110 100 Q110 115 100 130 Z" fill="#fde047" />
+    <path d="M400 140 Q408 152 408 164 Q408 152 416 140 Q408 128 408 116 Q408 128 400 140 Z" fill="#fde047" />
+  </g>
+</svg>
